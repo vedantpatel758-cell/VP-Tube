@@ -1,0 +1,77 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VP-Tube — Watch Something Great</title>
+  <link rel="stylesheet" href="youtube.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-button menu-button" id="menuButton" aria-label="Toggle sidebar">☰</button>
+    <a class="brand" href="#" data-page="home" aria-label="VP-Tube home"><span class="brand-mark">▶ </span><span>VP-Tube</span></a>
+    <form class="search-form" id="searchForm">  
+      <input id="searchInput" type="search" placeholder="Search videos" aria-label="Search videos">
+      <button type="submit" aria-label="Search">⌕</button>
+    </form>
+    <div class="top-actions"><span class="api-status" id="apiStatus">Add your API key</span></div>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <nav>
+        <button class="nav-item active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-page="trending"><span>↗️</span> Trending</button>
+        <button class="nav-item" data-page="search"><span>⌕</span> Search</button>
+        <button class="nav-item" data-page="subscriptions"><span>⌂</span> Subscriptions</button>
+        <button class="nav-item" data-page="history"><span>🕒</span> History</button>
+        <button class="nav-item" data-page="watchlater"><span>⏱️</span> Watch Later</button>
+        <button class="nav-item" data-page="downloads"><span>💾</span> Downloads</button>
+        <button class="nav-item" data-page="liked videos"><span>❤️</span> Liked Videos</button>
+        <button class="nav-item" data-page="your videos"><span>📹</span> Your Videos</button>
+        <button class="nav-item" data-page="your channel"><span>👤</span> Your Channel</button>
+        <button class="nav-item" data-page="your playlist"><span>📋</span> Your Playlist</button>
+        <button class="nav-item" data-page="music"><span>🎵</span> Music </button>
+        <button class="nav-item" data-page="movies"><span>🎬</span> Movies</button>
+      </nav>
+      <div class="sidebar-note"><strong>VP-Tube</strong><p>A learning project powered by YouTube Data API v3.</p></div>
+    </aside>
+    <main class="main-content">
+      <section id="homePage" class="page">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">YOUR DAILY WATCHLIST</p>
+            <h1>Find your next<br><span>favorite video.</span></h1>
+            <p class="hero-copy">Explore videos from across YouTube, all in one place.</p>
+            <button class="primary-button" id="exploreButton">Explore videos <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="hero-play">▶</div><span class="art-dot dot-one"></span><span class="art-dot dot-two"></span><span class="art-ring"></span></div>
+        </div>
+<div class="section-heading"><div><p class="eyebrow">TOP RATED VIDEOS</p><h2>Popular right now</h2></div><button class="text-button" data-page="trending">View trending →</button></div>
+        <div id="homeGrid" class="video-grid"></div>
+      </section>
+      <section id="trendingPage" class="page hidden">
+        <div class="page-heading"><p class="eyebrow">WHAT'S GETTING ATTENTION</p><h1>Trending <span>videos</span></h1><p>Popular videos returned by YouTube's API for your selected region.</p></div>
+        <div id="trendingGrid" class="video-grid"></div>
+      </section>
+      <section id="searchPage" class="page hidden">
+        <div class="page-heading"><p class="eyebrow">EXPLORE SOMETHING NEW</p><h1>Search <span>videos</span></h1><p id="searchDescription">Enter a topic in the search bar to discover videos.</p></div>
+        <div id="searchGrid" class="video-grid"></div>
+      </section>
+      <section id="playerPage" class="page hidden">
+        <button class="back-button" id="backButton">← Back to videos</button>
+        <div class="player-layout">
+          <div class="player-main">
+            <div class="player-frame"><iframe id="videoPlayer" title="YouTube video player" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+            <h1 id="playerTitle">Choose a video</h1><div class="video-meta" id="playerMeta"></div>
+            <p class="player-hint">Playback is provided by the official YouTube embedded player.</p>
+          </div>
+          <aside class="recommendations"><h2>Up next</h2><div id="recommendationsList"></div></aside>
+        </div>-+
+      </section>
+      <div id="notice" class="notice hidden" role="status"></div>
+      <footer>VP-Tube is an independent learning project and is not affiliated with YouTube.</footer>
+    </main>
+  </div>
+  <script src="youtube.js"></script>
+</body>
+</html>
